@@ -14,7 +14,12 @@ import "../style.css";
       content="Browse local ZIPs or open a ZIP hosted on this site, preview files, and download just the file you need."
     />
     <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101319" />
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <title>peekzip · archive explorer</title>
   </head>
   <body>
@@ -51,29 +56,14 @@ import "../style.css";
     </header>
     <main>
       <div id="landing" class="frame">
-        <section class="hero" aria-labelledby="landing-title">
-          <picture class="hero-photo" aria-hidden="true">
-            <source media="(max-width: 700px)" srcset="/hero-small.webp" />
-            <img
-              src="/hero.webp"
-              alt=""
-              draggable="false"
-              fetchpriority="high"
-              width="1680"
-              height="560"
-            />
-          </picture>
-          <div class="intro">
-            <h1 id="landing-title">
-              A peek inside
-              <br />
-              <em>your ZIP</em>
-            </h1>
-            <p>
-              Browse an archive, preview its files, and download just what you
-              need.
-            </p>
-          </div>
+        <section class="intro" aria-labelledby="landing-title">
+          <h1 id="landing-title">
+            A peek inside <em>your ZIP</em>
+          </h1>
+          <p class="lede">
+            Browse an archive, preview its files, and download just what you
+            need.
+          </p>
         </section>
         <section class="opener" aria-labelledby="open-title">
           <div class="open-head">
@@ -175,127 +165,7 @@ import "../style.css";
       <button type="button" id="help-shortcuts" class="quiet" aria-haspopup="dialog" aria-controls="keys-dialog">Keyboard shortcuts</button>
     </dialog>
     <script>
-      const root = document.documentElement;
-      const usePointer = () => {
-        if (!root.hasAttribute("data-pointer"))
-          root.setAttribute("data-pointer", "");
-      };
-      document.addEventListener("pointerdown", usePointer, {
-        capture: true,
-        passive: true,
-      });
-      document.addEventListener("wheel", usePointer, { passive: true });
-      document.addEventListener(
-        "keydown",
-        (event) => {
-          if (
-            [
-              "Tab",
-              "ArrowDown",
-              "ArrowUp",
-              "ArrowLeft",
-              "ArrowRight",
-              "Home",
-              "End",
-              "PageUp",
-              "PageDown",
-              "Escape",
-            ].includes(event.key)
-          )
-            root.removeAttribute("data-pointer");
-        },
-        true,
-      );
-      const zone = document.querySelector<HTMLLabelElement>("#dropzone")!;
-      zone.addEventListener("dragover", (event) => {
-        if (event.dataTransfer?.types.includes("Files")) {
-          event.preventDefault();
-          zone.classList.add("dragging");
-        }
-      });
-      zone.addEventListener("dragleave", (event) => {
-        if (!(
-          event.relatedTarget instanceof Node &&
-          zone.contains(event.relatedTarget)
-        ))
-          zone.classList.remove("dragging");
-      });
-      document.addEventListener("drop", () =>
-        zone.classList.remove("dragging"),
-      );
-      window.addEventListener("blur", () => zone.classList.remove("dragging"));
-      const dialog = document.querySelector<HTMLDialogElement>("#info-dialog")!;
-      const content = {
-        help: {
-          title: "How it works",
-          sections: [
-            [
-              "Open an archive",
-              "Choose a ZIP from your device, or paste a direct .zip URL with the same protocol, host and port as this site. The ZIP must support byte ranges. Redirects are blocked.",
-            ],
-            [
-              "Find the file",
-              "Search by name or folder, then select a file. On phones, Files shows the current ZIP’s contents. Inside a child ZIP, Back to main files returns to the outer archive.",
-            ],
-            [
-              "Save or share",
-              "Save file downloads the selected entry. For a local ZIP, Share lets you upload just that file and create a link that lasts 24 hours.",
-            ],
-          ],
-        },
-        privacy: {
-          title: "What leaves your device",
-          sections: [
-            [
-              "From your device",
-              "Your local ZIP stays in this browser. A file is uploaded only when you choose Create file link for that entry.",
-            ],
-            [
-              "From a URL",
-              "Your browser requests byte ranges from this site without cookies. The host sees your IP and the requested ranges. Other origins and redirects are blocked.",
-            ],
-            [
-              "When you share",
-              "A new local file link gives anyone with the link access to that one entry for 24 hours. A hosted ZIP link includes the source and selected path, and recipients can browse the archive. Source URLs with a query or fragment cannot be shared.",
-            ],
-          ],
-        },
-      };
-      document
-        .querySelectorAll<HTMLButtonElement>("[data-dialog]")
-        .forEach((button) =>
-          button.addEventListener("click", () => {
-            const { title, sections } =
-              content[button.dataset.dialog as keyof typeof content];
-            dialog.dataset.topic = button.dataset.dialog;
-            dialog.querySelector("h2")!.textContent = title;
-            const list = document.createElement("dl");
-            for (const [heading, copy] of sections) {
-              const term = document.createElement("dt");
-              const detail = document.createElement("dd");
-              term.textContent = heading;
-              detail.textContent = copy;
-              list.append(term, detail);
-            }
-            dialog.querySelector(".dialog-copy")!.replaceChildren(list);
-            dialog.showModal();
-          }),
-        );
-      dialog
-        .querySelector("button")!
-        .addEventListener("click", () => dialog.close());
-      dialog.addEventListener("click", (event) => {
-        if (
-          event.target === dialog &&
-          !(
-            event.clientX >= dialog.getBoundingClientRect().left &&
-            event.clientX <= dialog.getBoundingClientRect().right &&
-            event.clientY >= dialog.getBoundingClientRect().top &&
-            event.clientY <= dialog.getBoundingClientRect().bottom
-          )
-        )
-          dialog.close();
-      });
+      import "../lib/shell";
     </script>
   </body>
 </html>
