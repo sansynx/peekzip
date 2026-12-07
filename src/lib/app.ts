@@ -267,6 +267,7 @@ function showFiles() {
       page[0]?.index ??
       -1;
   const fragment = document.createDocumentFragment();
+  let previousDirectory: string | undefined;
   for (const item of page) {
     const row = element("button", "pz-row");
     row.type = "button";
@@ -287,7 +288,13 @@ function showFiles() {
     ]
       .filter(Boolean)
       .join(" · ");
-    if (context) text.append(element("span", "pz-row-path", context));
+    // Show a folder once per run of rows; later rows keep it for assistive tech only.
+    const repeated = directory === previousDirectory && !duplicateNames.has(item.name);
+    previousDirectory = directory;
+    if (context)
+      text.append(
+        element("span", repeated ? "pz-row-path pz-sr" : "pz-row-path", context),
+      );
     const kind = element(
       "span",
       "pz-kind",

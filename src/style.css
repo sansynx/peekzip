@@ -167,7 +167,7 @@ svg:where([aria-hidden]) {
   min-height: var(--touch);
   min-width: var(--touch);
   padding: 0 16px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -178,9 +178,7 @@ svg:where([aria-hidden]) {
   box-shadow: var(--shadow-sm);
   transition:
     background-color 150ms,
-    border-color 150ms,
-    box-shadow 150ms,
-    transform 150ms var(--ease);
+    border-color 150ms;
 }
 .quiet,
 #sample {
@@ -199,9 +197,6 @@ svg:where([aria-hidden]) {
   #sample:hover {
     background: var(--surface-3);
   }
-}
-button:enabled:active {
-  transform: translateY(1px) scale(0.985);
 }
 .open-btn {
   color: var(--accent-ink);
@@ -244,7 +239,7 @@ button:enabled:active {
   gap: 10px;
   min-height: var(--touch);
   text-decoration: none;
-  font: 600 24px/1 var(--mono);
+  font: 600 20px/1 var(--mono);
   letter-spacing: -0.08em;
 }
 .wordmark img {
@@ -258,11 +253,11 @@ button:enabled:active {
 
 /* ───────── Intro ───────── */
 .intro {
-  padding: clamp(40px, 9vh, 96px) 0 clamp(24px, 4vh, 40px);
+  padding: clamp(32px, 7vh, 72px) 0 clamp(20px, 3vh, 32px);
   text-align: center;
 }
 .intro h1 {
-  font-size: clamp(34px, 5vw, 56px);
+  font-size: clamp(26px, 3.4vw, 38px);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.05em;
@@ -278,8 +273,8 @@ button:enabled:active {
 .lede {
   max-width: 36ch;
   margin: 14px auto 0;
-  font-size: clamp(15px, 1.4vw, 18px);
-  line-height: 1.5;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.55;
   color: var(--muted);
 }
 
@@ -297,11 +292,14 @@ button:enabled:active {
   box-shadow: var(--shadow-lg);
 }
 .open-head {
-  margin-bottom: 18px;
-  text-align: center;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .open-head h2 {
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -314,7 +312,7 @@ button:enabled:active {
 .field-label {
   display: inline-block;
   margin-bottom: 8px;
-  font: 600 12px/1.2 var(--mono);
+  font: 600 11px/1.2 var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
@@ -331,12 +329,11 @@ button:enabled:active {
   border-radius: var(--radius-m);
   background: var(--surface-2);
   color: var(--ink);
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   transition:
     background-color 150ms,
-    border-color 150ms,
-    transform 150ms var(--ease);
+    border-color 150ms;
 }
 .dropzone svg {
   width: 22px;
@@ -435,7 +432,7 @@ button:enabled:active {
 #open-status {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--danger);
 }
 .open-feedback:has(#open-cancel:not([hidden])) #open-status {
@@ -534,12 +531,12 @@ dialog::backdrop {
   background: var(--backdrop);
 }
 dialog h2 {
-  font-size: 24px;
+  font-size: 20px;
   letter-spacing: -0.045em;
 }
 dialog p {
   margin-top: 10px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -597,7 +594,7 @@ dialog p {
   }
   .wordmark {
     gap: 8px;
-    font-size: 23px;
+    font-size: 19px;
   }
   .wordmark img {
     width: 30px;
@@ -718,7 +715,6 @@ dialog p {
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(4px);
     }
   }
   dialog[open] {
