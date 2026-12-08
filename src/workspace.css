@@ -224,6 +224,7 @@
 }
 #workspace .pz-row[aria-current="true"] {
   background: var(--accent-soft);
+  box-shadow: inset 2px 0 var(--gold);
 }
 .pz-row:focus-visible {
   outline-offset: -3px !important;
