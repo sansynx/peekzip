@@ -19,30 +19,32 @@
    Calm, cool neutrals with one quiet accent. Dark mode only swaps this block. */
 :root {
   color-scheme: light dark;
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f9fafb;
-  --surface-3: #eff1f4;
-  --ink: #1d2433;
-  --muted: #667085;
-  --line: #e4e7ec;
-  --line-strong: #d0d5dd;
-  --accent: #3d5fc4;
-  --accent-hover: #314fa8;
-  --accent-ink: #fff;
-  --accent-soft: #edf1fb;
-  --accent-glow: #3d5fc426;
-  --danger: #b42318;
-  --focus: #3d5fc4;
-  --k-text: #667085;
-  --k-archive: #8a6a1f;
-  --k-csv: #2f7a55;
-  --k-image: #9a4b6b;
-  --k-binary: #7a8194;
+  --bg: #f8f6f2;
+  --surface: #fffefc;
+  --surface-2: #faf8f4;
+  --surface-3: #f0ece4;
+  --ink: #181a20;
+  --muted: #6b6a66;
+  --line: #e7e2d8;
+  --line-strong: #d6cfc1;
+  --accent: #1d2740;
+  --accent-hover: #2c3a5c;
+  --accent-ink: #fffefc;
+  --accent-soft: #f3eee3;
+  --accent-glow: #1d274022;
+  --gold: #b08d57;
+  --gold-ink: #8a6a30;
+  --danger: #a73222;
+  --focus: #1d2740;
+  --k-text: #6b6a66;
+  --k-archive: #8a6a30;
+  --k-csv: #3d6f57;
+  --k-image: #8a4f66;
+  --k-binary: #77756f;
   --shadow-sm: none;
-  --shadow-md: 0 1px 2px #1d243314;
-  --shadow-lg: 0 1px 3px #1d24331a, 0 8px 24px -12px #1d243326;
-  --backdrop: #1d243399;
+  --shadow-md: 0 1px 2px #181a2014;
+  --shadow-lg: 0 1px 3px #181a201a, 0 10px 28px -14px #181a2030;
+  --backdrop: #181a2099;
 
   --radius-s: 8px;
   --radius-m: 10px;
@@ -62,29 +64,31 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101319;
-    --surface: #171b23;
-    --surface-2: #14181f;
-    --surface-3: #1f242e;
-    --ink: #e6e9f0;
-    --muted: #98a1b3;
-    --line: #262c38;
-    --line-strong: #343c4b;
-    --accent: #86a5f0;
-    --accent-hover: #a2bbf6;
-    --accent-ink: #101319;
-    --accent-soft: #1e2840;
-    --accent-glow: #86a5f033;
-    --danger: #f2877a;
-    --focus: #a2bbf6;
-    --k-text: #98a1b3;
-    --k-archive: #d9b660;
-    --k-csv: #7cc9a0;
-    --k-image: #e39ab8;
-    --k-binary: #8f98ab;
+    --bg: #0e0f13;
+    --surface: #16171c;
+    --surface-2: #131418;
+    --surface-3: #1e2026;
+    --ink: #ece9e2;
+    --muted: #9b988f;
+    --line: #25272e;
+    --line-strong: #33363f;
+    --accent: #d8bd8a;
+    --accent-hover: #e6cfa4;
+    --accent-ink: #14151a;
+    --accent-soft: #211f1a;
+    --accent-glow: #d8bd8a2e;
+    --gold: #d8bd8a;
+    --gold-ink: #d8bd8a;
+    --danger: #f0897a;
+    --focus: #e6cfa4;
+    --k-text: #9b988f;
+    --k-archive: #d8bd8a;
+    --k-csv: #86c4a2;
+    --k-image: #e0a0b8;
+    --k-binary: #96938b;
     --shadow-md: none;
     --shadow-lg: 0 1px 2px #00000080;
-    --backdrop: #05070bb3;
+    --backdrop: #040405b8;
   }
 }
 
@@ -268,7 +272,7 @@ svg:where([aria-hidden]) {
   font-weight: 400;
   font-size: 1.1em;
   letter-spacing: -0.03em;
-  color: var(--accent);
+  color: var(--gold-ink);
 }
 .lede {
   max-width: 36ch;
