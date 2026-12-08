@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
-    "@zip.js/zip.js": "^2.25.0",
+    "@zip.js/zip.js": "^2.25.1",
     "astro": "^7.4.12"
   },
   "devDependencies": {
